@@ -128,7 +128,7 @@ There aren't any data files. You either type the applicants in or click Generate
 
 ## Render Link
 
-<paste Render link here>
+[Render Link](https://scholarship-merge-sort.onrender.com)
 
 ## Testing
 
@@ -171,4 +171,4 @@ Sources: the CISC 121 lecture notes on merge sort, the Gradio docs (https://www.
 
 AI use (Level 4): I used Claude (Anthropic) to help write parts of the code, the tests and this README. I went through all of it, made sure merge sort is written by hand with no sorted(), .sort() or "in" shortcuts in the algorithm, and ran and tested the app myself.
 
-Anthropic. (2026). Claude [Large language model]. https://claude.ai
+Anthropic. (2026). Claude Opus 5.5. https://claude.ai
