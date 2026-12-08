@@ -132,7 +132,7 @@ There aren't any data files. You either type the applicants in or click Generate
 
 ## Testing
 
-The tests are in `tests/test_app.py` and all 17 pass. Python's `sorted()` is only used in the tests, to check that my merge sort gives the same answer.
+The tests are in `tests/test_app.py` and all 27 pass. Python's `sorted()` is only used in the tests, to check that my merge sort gives the same answer.
 
 | What I tested | Input | Expected | Result |
 |---|---|---|---|
@@ -155,11 +155,19 @@ The tests are in `tests/test_app.py` and all 17 pass. Python's `sorted()` is onl
 | Negative hours | -5 | "can't be negative" | Pass |
 | Essay over 100 | 120 | "between 0 and 100" | Pass |
 | Too many people | 31 rows | "Max is 30" | Pass |
+| Exactly 30 people | 30 rows | Accepted | Pass |
+| Exact limits | GPA 0 and 4.3, essay 0 and 100, hours 0 | Accepted | Pass |
+| Just past the limits | GPA -0.1 and 4.31, essay -1 and 100.5 | Error for each | Pass |
+| Name with only spaces | "   " | "name is empty" | Pass |
+| Several bad rows at once | 3 bad rows, 1 good | 3 errors, nothing sorted | Pass |
+| Top N bigger than list | N = 50, 1 person | Shortlist of 1 | Pass |
+| Top N of 0 or negative | N = 0, N = -5 | Shortlist of 1 | Pass |
+| Top N left blank | N empty | Defaults to 3 | Pass |
+| Shortlist matches ranking | 3 people, N = 2 | Shortlist is the top 2 of the full ranking | Pass |
+| Bad input | GPA of 9 | Error shown, no tables filled | Pass |
 
 I also tried a few things by hand in the app:
 
-- With several bad rows at once, every problem shows up with its row number.
-- If top N is bigger than the list (like 50 with only 1 person), it just shows that one person.
 - With 8 random applicants, the last animation step matches the full ranking table.
 - Play at every speed, Back, Next and the slider all work and reach the last step.
 
