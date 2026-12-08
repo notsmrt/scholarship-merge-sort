@@ -7,7 +7,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from app import calculate_score, merge_sort, read_table
+from app import calculate_score, merge_sort, read_table, run_sort
 
 
 def student(name, score, id=0):
@@ -131,3 +131,68 @@ def test_too_many_rows():
 def test_no_rows():
     students, errors = read_table([])
     assert len(errors) == 1
+
+
+def test_exact_limits_are_allowed():
+    rows = [["Low", 0, 0, 0], ["High", 4.3, 0, 100]]
+    students, errors = read_table(rows)
+    assert errors == []
+    assert len(students) == 2
+
+
+def test_just_past_limits():
+    for row in [["A", -0.1, 0, 50], ["A", 4.31, 0, 50], ["A", 3.0, 0, -1], ["A", 3.0, 0, 100.5]]:
+        students, errors = read_table([row])
+        assert len(errors) == 1, row
+
+
+def test_exactly_30_rows_ok():
+    rows = [[f"s{i}", 3.0, 10, 80] for i in range(30)]
+    students, errors = read_table(rows)
+    assert errors == []
+    assert len(students) == 30
+
+
+def test_name_with_only_spaces():
+    students, errors = read_table([["   ", 3.0, 10, 80]])
+    assert len(errors) == 1
+
+
+def test_every_bad_row_reported():
+    rows = [["A", 9, 10, 80], ["", 3, 10, 80], ["C", "x", 10, 80], ["D", 3.0, 10, 80]]
+    students, errors = read_table(rows)
+    assert len(errors) == 3
+    assert len(students) == 1
+
+
+def test_top_n_bigger_than_list():
+    result = run_sort([["Ava", 3.9, 10, 80]], 50)
+    shortlist = result[4]
+    assert len(shortlist) == 1
+
+
+def test_top_n_zero_or_negative():
+    rows = [["A", 3.0, 10, 80], ["B", 4.0, 10, 80]]
+    assert len(run_sort(rows, 0)[4]) == 1
+    assert len(run_sort(rows, -5)[4]) == 1
+
+
+def test_top_n_not_a_number():
+    rows = [[f"s{i}", 3.0, i, 80] for i in range(5)]
+    assert len(run_sort(rows, None)[4]) == 3
+
+
+def test_shortlist_is_top_of_ranking():
+    rows = [["A", 2.0, 0, 50], ["B", 4.3, 100, 100], ["C", 3.0, 50, 70]]
+    result = run_sort(rows, 2)
+    shortlist = result[4]
+    full = result[5]
+    assert [r[1] for r in shortlist] == ["B", "C"]
+    assert shortlist == full[:2]
+
+
+def test_bad_input_gives_no_results():
+    result = run_sort([["A", 9, 10, 80]], 3)
+    assert result[0] == []
+    assert result[4] == []
+    assert "Row 1" in result[3]
